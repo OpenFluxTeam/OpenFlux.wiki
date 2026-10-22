@@ -22,6 +22,7 @@ Most duplicated or reverted work came from someone meeting a deliberate choice, 
 | **[[ADR-006]]** transports ship as `.flux` | The apps and node installer load transports only as signed `.flux` packages. | Accepted — see [[Native-vs-Script-Transports]] |
 | **[[ADR-007]]** wizard kit over hand-made pages | New setup wizards are built on the shared config-driven kit, not hand-written per transport. | Accepted — see [[Setup-Wizards]] |
 | **[[ADR-008]]** research stays out of the wiki | Reconnaissance / reverse-engineering / filtering notes are not published in the wiki; it documents using and building OpenFlux only. | Accepted — see [Conventions] |
+| **[[ADR-009]]** script is the default; native is legacy | New carriers are written as **script** transports. Native (Go, in-core) transports are **legacy**, to be migrated to script over time; no new native carriers except where the script host genuinely can't do the job yet. | **Accepted 2026-10-23** — see below |
 
 *(Full ADR pages are filled in over time; `ADR-002` below is the model.)*
 
@@ -40,8 +41,24 @@ Most duplicated or reverted work came from someone meeting a deliberate choice, 
 
 **Status.** Accepted 2026-10-23.
 
+---
+
+## ADR-009 — Script is the default; native is legacy
+
+**Context.** A carrier can be a **native** transport (Go, compiled into the core) or a **script** transport (JavaScript, shipped as a signed `.flux`). Native changes only ship with a whole core release and re-link into every app; a script carrier can be shipped, updated, and rolled back on its own (see [[Transport-Auto-Update]]), is signed and sandboxed at the door, and is already kept out of the core by [[ADR-002]]. The script host's API is now broad enough (HTTP, WebSocket, UDP, its own loopback server, codecs, a native PoW primitive, bounded concurrency) to carry real carriers — the shipped `yandex`/`vyandex`/`boards`/`mailru`/`cupsonline` scripts are ports of the native ones and are the engine's own test bed.
+
+**Decision.** **New carriers are written as script transports.** Native transports are **legacy**: they are migrated to script over time, and no *new* native carrier is added unless the script host genuinely cannot do the job yet (today the one such case is real-time WebRTC/SFU media — `telemost`).
+
+**Consequences.**
+- Start a new carrier in the standalone [[Source-of-Truth|OpenFluxTransports]] repo as a script transport. Don't add a case to the core registry for a new native carrier.
+- The native/script matrix in [[Native-vs-Script-Transports]] is read with this direction in mind: "both" means the script copy is where new work goes; native-only (`avito`) is a migration candidate.
+- When a native and a script copy of the same carrier exist, the **script copy is the one that moves forward**; keep them wire-compatible until the native one is retired ([[Interop-Testing]]).
+- This does not delete working native transports — they keep running until their script replacement is proven. It changes where *new* effort goes.
+
+**Status.** Accepted 2026-10-23. Strengthens [[ADR-002]] (script source stays out of core) with a direction (script is now the default kind).
+
 > **Invariants — do not break**
 > - A decision is reversed only by a new ADR that supersedes it — never by silently editing code against it or rewriting an ADR.
 > - A non-obvious change ships with its ADR (or an entry here).
 
-**See also:** [[Start-Here]] · [Conventions] · [[Source-of-Truth]]
+**See also:** [[Start-Here]] · [Conventions] · [[Source-of-Truth]] · [[Native-vs-Script-Transports]]

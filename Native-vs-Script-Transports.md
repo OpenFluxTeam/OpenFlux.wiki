@@ -4,6 +4,8 @@
 
 > **Status / Canonical location** — Matches released core **v0.14.5**. The dispatch table is `transport/registry/registry.go` (`var Types`) in `OpenFluxTeam/OpenFlux`. Script-transport **source** is canonically the standalone `p1neappleXpress/OpenFluxTransports` repo (`ADR-002`); the core carries only pinned, signed copies. When this page and the registry disagree, the registry is right — fix this page.
 
+> **Direction (`ADR-009`, 2026-10-23): script is the default; native is legacy.** New carriers are written as **script** transports. The native transports here still run and ship, but they are legacy — migrated to script over time, with no new native carriers except where the script host genuinely can't do the job yet (today: real-time media, `telemost`). Read the matrix below with that in mind: "both" means the **script** copy is where new work goes; native-only is a migration candidate. See [[Decisions|ADR-009]].
+
 ---
 
 ## The two kinds
@@ -61,12 +63,14 @@ See [[Source-of-Truth]] §4 and the full record in [[Decisions|ADR-002]].
 
 ## Choosing native or script for a new carrier
 
-- Pick **script** when you want to ship or update the carrier without a core release, iterate quickly, or keep protocol-specific logic out of Go. Most new carriers start here.
-- Pick **native** when the carrier needs tight, low-level work the script host can't do well — real-time media/WebRTC (telemost), or performance-critical packet handling.
+**Default to script.** A new carrier is a script transport unless it provably can't be — that is the direction (`ADR-009`). Script wins on everything that has cost the project time: it ships and updates without a core release ([[Transport-Auto-Update]]), it is signed and sandboxed at the door, its source has one home ([[Source-of-Truth]]), and the host API is broad enough for real carriers (HTTP, WebSocket, UDP, a loopback server, codecs, a native proof-of-work primitive, bounded concurrency — see [[Script-Host-API]]).
+
+Pick **native** only when the carrier needs something the script host genuinely can't do yet — today that is real-time WebRTC/SFU media (`telemost`). "It's easier in Go" is not a reason; "the host API can't express it" is. If you hit such a gap, note it so the host API can grow instead of spawning another native transport.
 
 See [[Write-a-Script-Transport]] and the [[Wizard-Kit-Reference]] to build a script carrier; [[Native-Scripts]] for native carriers that still drive a scripted helper.
 
 > **Invariants — do not break**
+> - **New carriers are script, not native** (`ADR-009`). Don't add a new native carrier (a new `case` + Go package) unless the script host truly can't express it; grow the host API instead.
 > - **The registry (`var Types`) is the authority** for which types exist and what backs them. Update this page from the code, not the other way round.
 > - **One home for script source — the standalone repo** (`ADR-002`). Never fork a carrier into a second editable copy.
 > - **Never rebuild a shipped, signed `.flux` from an older or loose copy.** The bundled copy is usually ahead; rebuilding from the loose one silently **downgrades** what users run. See [[Signing-and-Packaging-flux]].
