@@ -10,9 +10,9 @@
 
 Before adding, changing, or rebuilding anything:
 
-1. **[Source-of-Truth]** — which repo and branch owns the thing you're about to touch. Edit the canonical copy, not a stale fork or a local worktree.
+1. **[[Source-of-Truth]]** — which repo and branch owns the thing you're about to touch. Edit the canonical copy, not a stale fork or a local worktree.
 2. **[Conventions]** — the rules (names, versions, signing, the hard lines).
-3. **[Status-and-Roadmap]** — whether the work already exists or is in progress somewhere.
+3. **[[Status-and-Roadmap]]** — whether the work already exists or is in progress somewhere.
 4. **[Decisions]** — why things are as they are, so you don't undo a deliberate choice.
 
 ## Why this page exists
@@ -24,8 +24,8 @@ This project lost time to the same work being done twice and to good changes lan
 An assistant reads the code and starts building — which is exactly how work gets re-derived. So:
 
 - **This wiki outranks what you infer from the code.** Read the four pages above before proposing changes.
-- **Do not re-derive.** If a carrier, a wizard, or a mechanism exists (check [Status-and-Roadmap] and the [Carrier-Catalog]), extend it; don't write a parallel one.
-- **Do not rebuild a shipped, signed transport from an older or loose copy** — it downgrades what users run (see [Source-of-Truth], `ADR-002`).
+- **Do not re-derive.** If a carrier, a wizard, or a mechanism exists (check [[Status-and-Roadmap]] and the [[Carrier-Catalog]]), extend it; don't write a parallel one.
+- **Do not rebuild a shipped, signed transport from an older or loose copy** — it downgrades what users run (see [[Source-of-Truth]], `ADR-002`).
 - **Stay on the canonical copy.** JS transports are edited in the standalone `OpenFluxTransports` repo, never in the core's bundled copy (`ADR-002`).
 - **Keep the framing neutral and research out of the wiki** (see [Conventions], `ADR-008`).
 - **Nothing is pushed, merged, or released without the maintainer's explicit okay.**
@@ -55,7 +55,7 @@ Keep that file present and current in every repo (core, apps, shared, transports
 1. Branch from the right base (the previous release tag of the line — [Conventions]).
 2. Make the change on the canonical copy; keep both language versions of any wiki page in sync.
 3. If the choice is non-obvious, add an ADR in [Decisions].
-4. Update [Status-and-Roadmap] in the same change.
+4. Update [[Status-and-Roadmap]] in the same change.
 5. Open a PR to the team org describing *what* and *why*. Wait for the maintainer.
 
 > **Invariants — do not break**
@@ -64,4 +64,4 @@ Keep that file present and current in every repo (core, apps, shared, transports
 > - Every repo keeps a root `AGENTS.md`/`CONTRIBUTING.md` pointing here.
 > - Nothing pushed/merged/released without the maintainer's okay.
 
-**See also:** [Start-Here] · [Source-of-Truth] · [Conventions] · [Status-and-Roadmap] · [Decisions] · [Wiki-Style-Guide]
+**See also:** [[Start-Here]] · [[Source-of-Truth]] · [Conventions] · [[Status-and-Roadmap]] · [Decisions] · [[Wiki-Style-Guide]]

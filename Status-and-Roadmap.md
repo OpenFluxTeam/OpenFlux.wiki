@@ -18,20 +18,20 @@
 
 ## Carriers — wizard & readiness
 
-7 of 12 carriers have a setup wizard; 5 do not. (Full per-carrier detail lives in the [Carrier-Catalog].)
+7 of 12 carriers have a setup wizard; 5 do not. (Full per-carrier detail lives in the [[Carrier-Catalog]].)
 
 | Carrier | Wizard | Notes |
 |---|---|---|
 | pruffme, boards, bitrix, mtslink | ✅ kit | On the shared wizard kit; tested in Node + goja + signed `.flux`. |
 | vkteams, mtslink-webrtc, oneme-webrtc | ✅ hand-made | Own `setup_html.js`; could be ported to the kit later. |
 | mailru | ⏳ next | Needs a view-only warning (a read-only link drops the socket on first write). |
-| cupsonline | — | May not need one (the exit creates rooms; the client reads them from the link). Canonical JS is **1.3.0 on `huinya`**, not 1.1.0 standalone — see [Source-of-Truth] §4. |
+| cupsonline | — | May not need one (the exit creates rooms; the client reads them from the link). Canonical JS is **1.3.0 on `huinya`**, not 1.1.0 standalone — see [[Source-of-Truth]] §4. |
 | oneme-iceinject | — | Reuses the oneme-webrtc sign-in (which exists); live test blocked on expired tokens. |
 | yandex, vyandex | ✖ skip | The anonymous editor was removed upstream; would need an account. |
 
 ## Recently landed (local, not pushed)
 
-- **phpbox self-revival** via a screenshot service — `69ebeef` on `feature/striped-transport`. See [Run-without-a-VPS].
+- **phpbox self-revival** via a screenshot service — `69ebeef` on `feature/striped-transport`. See [[Run-without-a-VPS]].
 - **phpbox avito exit** + plain-carrier unwrap for `--mode=stream` — `9ac9516`, same branch.
 - **Sign-in window cookies+page capture** — shared `8fd5f8d`, Android `d54e994`.
 
@@ -58,4 +58,4 @@
 > - When you start or finish a piece of work, **update this page in the same change**, or it stops doing its job.
 > - A version here is "released" only if it is a tag on the team org; branch work says its branch.
 
-**See also:** [Start-Here] · [Source-of-Truth] · [Carrier-Catalog] · [Decisions] · [Conventions]
+**See also:** [[Start-Here]] · [[Source-of-Truth]] · [[Carrier-Catalog]] · [Decisions] · [Conventions]

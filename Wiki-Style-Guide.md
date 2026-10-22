@@ -23,7 +23,7 @@ Every page is:
 > **Invariants — do not break**
 > - <what must stay true; the reasons a reviewer would reject a change>
 
-**See also:** [Related-Page] · [Related-Page]
+**See also:** [[Related-Page]] · [[Related-Page]]
 ```
 
 - **The opening line** is for the ordinary user: plain words, no jargon, no project-internal terms. If they read only this line, they understand what the page is about.
@@ -42,7 +42,7 @@ Every page is:
 
 A topic may appear at up to three altitudes, each its own page, cross-linked — this is deliberate, not duplication:
 - **concept** (what/why, for anyone) → **how-to** (do it, for a user/operator) → **spec/reference** (every detail, for a builder).
-- Example: [Links-and-QR] (concept) → [Make-Links-and-QR] (how-to) → [Link-Format-Spec] (spec).
+- Example: [[Links-and-QR]] (concept) → [[Make-Links-and-QR]] (how-to) → [[Link-Format-Spec]] (spec).
 Don't repeat the same altitude on two pages; link instead.
 
 ## Language
@@ -62,4 +62,4 @@ Don't repeat the same altitude on two pages; link instead.
 > - Neutral framing and "no research in the wiki" are non-negotiable (see [Conventions]).
 > - Name by what a thing does; never `without`/`no`/`non-` in a title.
 
-**See also:** [Start-Here] · [Conventions] · [Glossary] · [Contributing-and-AI-Assistants]
+**See also:** [[Start-Here]] · [Conventions] · [Glossary] · [[Contributing-and-AI-Assistants]]

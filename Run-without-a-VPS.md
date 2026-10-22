@@ -45,6 +45,6 @@ So the exit keeps itself alive across generations **with no reachable client** �
 > - `fireRevive()` runs in its **own request**, never inside the serving loop (a screenshot call blocks ~30s).
 > - The reviver points only at the node's **own** kick URL. It is a node reviving itself, for an account its operator controls.
 > - `stream` mode is **TCP-only**. Don't assume UDP/QUIC works through it; full-tunnel needs DoH.
-> - Ship the compatible pair: the deployed PHP exit and the shipped client must agree on striping. Today both are **plain** (un-striped) — see [Source-of-Truth] §4 before changing either.
+> - Ship the compatible pair: the deployed PHP exit and the shipped client must agree on striping. Today both are **plain** (un-striped) — see [[Source-of-Truth]] §4 before changing either.
 
-**See also:** [Exit-Node-Basics] · [Nodes-and-Channels] · [Carrier-cupsonline] · [Carrier-avito] · [Tunnel-Modes] · [Keys-and-Secrets]
+**See also:** [[Exit-Node-Basics]] · [[Nodes-and-Channels]] · [[Carrier-cupsonline]] · [[Carrier-avito]] · [[Tunnel-Modes]] · [[Keys-and-Secrets]]

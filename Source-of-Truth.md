@@ -52,7 +52,7 @@ Consequences:
 - **Reconcile the core-ahead copies back.** Where core got ahead (cups 1.3.0 on `huinya`), that work must be brought INTO the standalone repo so the canonical home is actually the newest — until then the standalone copy is behind and must be caught up before it is canonical for that carrier.
 - **Releases take the standalone copy** (pinned + signed) via the sync/promotion step; apps update on sync.
 
-See [ADR-002] for the full record.
+See [[ADR-002]] for the full record.
 
 ## 5. Local checkout topology (so you don't edit a worktree by mistake)
 
@@ -76,4 +76,4 @@ On the maintainer's machine, `~/xai/desktop-tun/` holds many checkouts of the sa
 > - **Never rebuild a shipped, signed transport from an older/loose copy** — it silently downgrades what users run.
 > - This page is only useful while it is **true**. If the repos, remotes, or canonical choices change, update this page in the same change.
 
-**See also:** [Start-Here] · [Conventions] · [Native-vs-Script-Transports] · [Build-and-Releases] · [Status-and-Roadmap]
+**See also:** [[Start-Here]] · [Conventions] · [[Native-vs-Script-Transports]] · [[Build-and-Releases]] · [[Status-and-Roadmap]]

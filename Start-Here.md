@@ -10,24 +10,24 @@
 
 | You want to… | Start at | Then |
 |---|---|---|
-| **Use OpenFlux** (connect a device) | [Install-Android] / [Install-Desktop] / [Install-iOS] | [Connect-with-a-Link] → [Troubleshooting] |
-| **Run a node** (host an exit for yourself or others) | [Exit-and-Node-Basics] | [Run-an-Exit] → [Make-Links-and-QR] |
-| **Build on OpenFlux** (change code, write a carrier) | **the four pages below**, in order | [Repo-Layout] → [Architecture-Overview] |
+| **Use OpenFlux** (connect a device) | [[Install-Android]] / [[Install-Desktop]] / [[Install-iOS]] | [[Connect-with-a-Link]] → [Troubleshooting] |
+| **Run a node** (host an exit for yourself or others) | [[Exit-Node-Basics]] | [[Run-an-Exit]] → [[Make-Links-and-QR]] |
+| **Build on OpenFlux** (change code, write a carrier) | **the four pages below**, in order | [[Repo-Layout]] → [[Architecture-Overview]] |
 
 ## If you are contributing (person or AI assistant): read these four first
 
-1. **[Source-of-Truth]** — which repository and branch owns each piece. Read it **before you create or rebuild anything**, so you change the canonical copy and not a stale fork.
+1. **[[Source-of-Truth]]** — which repository and branch owns each piece. Read it **before you create or rebuild anything**, so you change the canonical copy and not a stale fork.
 2. **[Conventions]** — naming, versioning, signing, branches, commits, and the hard rules (e.g. a service never sees the project's name; packages ship as `.flux`).
-3. **[Status-and-Roadmap]** — what is already done, in progress, or blocked. **Check this before starting work** — most duplicated work was work already done somewhere you hadn't looked.
+3. **[[Status-and-Roadmap]]** — what is already done, in progress, or blocked. **Check this before starting work** — most duplicated work was work already done somewhere you hadn't looked.
 4. **[Decisions]** — why things are the way they are. If something looks wrong, it may be deliberate; find the decision before you "fix" it.
 
 ## The anti-duplication contract
 
 This project has lost time to the same work being done twice and to good changes landing on a copy that nobody ships. Four rules keep that from happening:
 
-- **One source, one home.** Every component has exactly one canonical location (see [Source-of-Truth]). You edit that one. You do not start a parallel copy because it's closer to hand.
-- **Look before you build.** Search [Status-and-Roadmap] and the carrier catalog first. If it exists, extend it; don't re-derive it.
-- **Never rebuild a shipped transport from an older tree.** The bundled, signed transports are usually ahead of any loose copy. Rebuilding from the loose copy is a **downgrade** — see [Source-of-Truth] and [Native-vs-Script-Transports].
+- **One source, one home.** Every component has exactly one canonical location (see [[Source-of-Truth]]). You edit that one. You do not start a parallel copy because it's closer to hand.
+- **Look before you build.** Search [[Status-and-Roadmap]] and the carrier catalog first. If it exists, extend it; don't re-derive it.
+- **Never rebuild a shipped transport from an older tree.** The bundled, signed transports are usually ahead of any loose copy. Rebuilding from the loose copy is a **downgrade** — see [[Source-of-Truth]] and [[Native-vs-Script-Transports]].
 - **Write the decision down.** A non-obvious choice goes in [Decisions] with its reason, so the next person (or model) extends it instead of undoing it.
 
 ---
@@ -59,4 +59,4 @@ The **plain-language line** serves the ordinary user; the **Status box** and **I
 > - Every new page uses the template above, including the Invariants box.
 > - Research, reconnaissance, and reverse-engineering notes do **not** belong in this wiki (see [Conventions]). This wiki documents how to *use and build* OpenFlux, not how any third-party service was analysed.
 
-**See also:** [Source-of-Truth] · [Conventions] · [Status-and-Roadmap] · [Glossary]
+**See also:** [[Source-of-Truth]] · [Conventions] · [[Status-and-Roadmap]] · [Glossary]
