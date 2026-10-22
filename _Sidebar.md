@@ -10,8 +10,8 @@
 - [Wiki-Style-Guide](Wiki-Style-Guide)
 - [Contributing-and-AI-Assistants](Contributing-and-AI-Assistants)
 
-**Concepts** *(coming)*
-- How-OpenFlux-Works · Tunnel-Modes · Client-and-Exit-Node · What-is-a-Carrier · Links-and-QR · Security-and-Privacy-Model
+**Concepts**
+- [[How-OpenFlux-Works]] · Tunnel-Modes · Client-and-Exit-Node · What-is-a-Carrier · Links-and-QR · Security-and-Privacy-Model
 
 **Using OpenFlux** *(coming)*
 - Install-Android · Install-Desktop · Install-iOS · Connect-with-a-Link · Choosing-a-Connection · Switching-Carriers · Quick-Settings-Tile · App-Auto-Update · DoH-in-the-Apps · Troubleshooting · FAQ
@@ -19,8 +19,8 @@
 **Running a Node** *(coming)*
 - Exit-Node-Basics · Nodes-and-Channels · Node-Placements · Run-an-Exit · [Run-without-a-VPS](Run-without-a-VPS) · Node-Provisioning · Node-Wizard-Protocol · Node-Install-Script · Bring-Your-Own-Node · Per-User-and-Auto-Nodes · Node-Updates-and-Hot-Swap · Make-Links-and-QR · Logging-and-Monitoring · Keys-and-Secrets · Server-Recipes
 
-**Carriers** *(coming)*
-- Native-vs-Script-Transports · Setup-Wizards · Transport-Prompts · Built-in-Browser · Sign-in-and-Capture · Carrier-Catalog · Carrier-⟨id⟩ ×15
+**Carriers**
+- [[Native-vs-Script-Transports]] · Setup-Wizards · [[Transport-Prompts]] · Built-in-Browser · Sign-in-and-Capture · Carrier-Catalog · Carrier-⟨id⟩ ×15
 
 **Architecture** *(coming)*
 - Architecture-Overview · Subscription-and-Delivery · Striping-and-Lanes · Encryption-and-Context-Rotation · Backpressure · Recovery · Transport-Auto-Update · The-Stream-Mux-Protocol · StreamNet-and-Fake-DNS · Inbounds-SOCKS5-HTTP-TUN · L3-and-L4-Backends · Routing-and-Geosite · Transport-Manager-and-Control · Share-Link-Parser-WASM · Script-Host-API · WebRTC-Media-Carriers · Native-Scripts
