@@ -2,7 +2,7 @@
 
 **OpenFlux moves a device's network traffic through an ordinary web service — a shared board, a document being co-edited, a conference, a chat — to a server that puts it on the open internet, so the device stays connected when a direct connection doesn't get through.** This page is the one-sitting explanation of the whole system; every piece here has its own deeper page.
 
-> **Status / Canonical location** — Concept overview; the behaviour it describes is the released core (**v0.14.5**), the apps (**Android v3.9.6**, **Desktop v3.7.0**), and the node runtime (**node-v1.7.3**). Canonical code: `OpenFluxTeam/OpenFlux` (core). Terms used here are defined once in [[Glossary]].
+> **Status / Canonical location** — Concept overview; the behaviour it describes is the released core (**v0.15.1**), the apps (**Android v3.10.3**, **Desktop v3.10.3**), and the node runtime (**node-v1.8.1**). Canonical code: `OpenFluxTeam/OpenFlux` (core). Terms used here are defined once in [[Glossary]].
 
 ---
 

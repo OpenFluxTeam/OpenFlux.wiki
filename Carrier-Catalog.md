@@ -2,13 +2,13 @@
 
 **Every carrier OpenFlux can ride, in one table: what it is, whether it's native or script, whether the released core bundles it, and where its one canonical source lives.** Check here before you start a carrier — if it exists, extend it; don't start a second copy.
 
-> **Status / Canonical location** — The native side is `transport/registry/registry.go` (`var Types`) in `OpenFluxTeam/OpenFlux` (**v0.14.5**); the bundled script side is `transport/script/js/` (signed `.flux`). Script **source** is the standalone `p1neappleXpress/OpenFluxTransports` repo (`ADR-002`). The live deployment/wizard state is tracked in [[Status-and-Roadmap]], not here — this page is the *map of what exists*. Direction is script-first (`ADR-009`); see [[Native-vs-Script-Transports]].
+> **Status / Canonical location** — The native side is `transport/registry/registry.go` (`var Types`) in `OpenFluxTeam/OpenFlux` (**v0.15.1**); the bundled script side is `transport/script/js/` (signed `.flux`). Script **source** is the standalone `p1neappleXpress/OpenFluxTransports` repo (`ADR-002`). The live deployment/wizard state is tracked in [[Status-and-Roadmap]], not here — this page is the *map of what exists*. Direction is script-first (`ADR-009`); see [[Native-vs-Script-Transports]].
 
 ---
 
 ## The carriers
 
-| id | What it rides | Kind | In core v0.14.5 | Canonical source |
+| id | What it rides | Kind | In core v0.15.1 | Canonical source |
 |---|---|:--:|:--:|---|
 | `direct` | A plain socket straight to the exit node — the fast path, no disguise. | native | ✅ registry | core `transport/registry` |
 | `yandex` | A Yandex collaborative document (the default carrier). | both | ✅ native + `yandex.js` | standalone `transports/yandex` |
@@ -25,7 +25,7 @@
 
 **Kind**: *native* = Go in the core; *script* = JavaScript `.flux`; *both* = a native and a script implementation of the same carrier exist, and per `ADR-009` the **script** copy is where new work goes.
 
-**In core v0.14.5**: whether the released core ships it — a native constructor in the registry, and/or a signed script in `transport/script/js/`. A `—` means the carrier lives in the standalone repo and is imported/added rather than bundled with that core build. What the **apps** bundle is the separately-versioned suite (`suite-vX`, see [[Versioning-and-Release-Lines]]); the live per-app matrix is in [[Status-and-Roadmap]].
+**In core v0.15.1**: whether the released core ships it — a native constructor in the registry, and/or a signed script in `transport/script/js/`. A `—` means the carrier lives in the standalone repo and is imported/added rather than bundled with that core build. What the **apps** bundle is the separately-versioned suite (`suite-vX`, see [[Versioning-and-Release-Lines]]); the live per-app matrix is in [[Status-and-Roadmap]].
 
 ## Reading a carrier's own page
 

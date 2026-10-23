@@ -2,7 +2,7 @@
 
 **A carrier can be built two ways: compiled into the core in Go (a *native* transport) or written in JavaScript and loaded as a signed package (a *script* transport). Both plug into the same tunnel and behave the same to a user — the difference is how they are built, shipped, and where their source lives.** This page says which carriers are which, how the core picks one, and which copy you edit.
 
-> **Status / Canonical location** — Matches released core **v0.14.5**. The dispatch table is `transport/registry/registry.go` (`var Types`) in `OpenFluxTeam/OpenFlux`. Script-transport **source** is canonically the standalone `p1neappleXpress/OpenFluxTransports` repo (`ADR-002`); the core carries only pinned, signed copies. When this page and the registry disagree, the registry is right — fix this page.
+> **Status / Canonical location** — Matches released core **v0.15.1**. The dispatch table is `transport/registry/registry.go` (`var Types`) in `OpenFluxTeam/OpenFlux`. Script-transport **source** is canonically the standalone `p1neappleXpress/OpenFluxTransports` repo (`ADR-002`); the core carries only pinned, signed copies. When this page and the registry disagree, the registry is right — fix this page.
 
 > **Direction (`ADR-009`, 2026-10-23): script is the default; native is legacy.** New carriers are written as **script** transports. The native transports here still run and ship, but they are legacy — migrated to script over time, with no new native carriers except where the script host genuinely can't do the job yet (today: real-time media, `telemost`). Read the matrix below with that in mind: "both" means the **script** copy is where new work goes; native-only is a migration candidate. See [[Decisions|ADR-009]].
 
@@ -17,7 +17,7 @@ To a user they are identical: same links, same profiles, same behaviour. The kin
 
 ## How the core chooses (the registry)
 
-Every profile names a transport **type**. The core's registry maps that type string to a constructor. The released set of types (`v0.14.5`):
+Every profile names a transport **type**. The core's registry maps that type string to a constructor. The released set of types (`v0.15.1`):
 
 ```
 yandex (default) · vyandex · boards · telemost · mailru · cupsonline · avito · oneme · direct · script

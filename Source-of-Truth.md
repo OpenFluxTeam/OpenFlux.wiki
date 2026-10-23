@@ -24,11 +24,11 @@ The **iOS app** lives inside the core repo under `ios-app/` (it binds the same G
 
 The core repo ships **three independent version lines**, tagged separately:
 
-- **`vX.Y.Z`** — the core/CLI (latest released: **v0.14.5**).
-- **`node-vX.Y.Z`** — the node installer/runtime (latest: **node-v1.7.3**).
-- **`suite-vX.Y.Z`** — the bundled transport suite the apps carry (latest: **suite-v3.9.5**).
+- **`vX.Y.Z`** — the core/CLI (latest released: **v0.15.1**).
+- **`node-vX.Y.Z`** — the node installer/runtime (latest: **node-v1.8.1**).
+- **`suite-vX.Y.Z`** — the bundled transport suite the apps carry (versioned on the transports repo; the apps at 3.10.x carry the current one).
 
-The apps tag their own `vX.Y.Z` (**Android v3.9.6**, **Desktop v3.7.0**, **ClientShared** tracks the suite line, latest **v3.9.5**). Standalone transports are tagged **per carrier**: `mailru-v1.1.2`, `pruffme-v1.x`, etc.
+The apps tag their own `vX.Y.Z` (**Android v3.10.3**, **Desktop v3.10.3**, **ClientShared v3.10.3**). Standalone transports are tagged **per carrier**: `mailru-v1.1.2`, `pruffme-v1.x`, etc. *(Versions as of 2026-10-23.)*
 
 > A release branch is always cut from the **previous release tag of that line**, never from `main` or a stale worktree. This is the single most-broken rule in the project's history — see [Conventions] and the release-base decision in [Decisions].
 
@@ -37,7 +37,7 @@ The apps tag their own `vX.Y.Z` (**Android v3.9.6**, **Desktop v3.7.0**, **Clien
 | If you are changing… | Edit here | Not here |
 |---|---|---|
 | The tunnel, a **native** transport, the script host, the CLI, the link format | `OpenFlux` (core), on a feature branch off the latest `vX.Y.Z` tag | any `core-*` worktree left on an old `release/*` branch |
-| A **script** transport's logic (a carrier) | **one** canonical home — **decision pending, §4** | the other home, until §4 is settled |
+| A **script** transport's logic (a carrier) | the standalone `OpenFluxTransports` repo (§4, [[ADR-002]]) | directly in `core/transport/script/js/` (off-canon) |
 | Android UI / platform glue | `OpenFluxAndroid` | the `shared` submodule (shared logic goes in ClientShared) |
 | Anything shared by all apps (setup pages, link parsing, model) | `OpenFluxClientShared`, then bump the submodule in each app | a single app's copy |
 

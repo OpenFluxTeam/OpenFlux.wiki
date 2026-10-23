@@ -10,11 +10,31 @@
 
 | Component | Released | Notes |
 |---|---|---|
-| Core / CLI | `v0.14.5` | `node-v1.7.3` runtime, `suite-v3.9.5` bundled transports. Feature branch `huinya` is ahead: native↔JS unification (`--native-scripts`), a media API for conference carriers, cups JS 1.3.0 — **not merged**. |
-| Android | `v3.9.6` | Sign-in window can capture a site session by page (cookies+page); pruffme ships as `.flux`. On `feature/vk-mts-wizards`. |
-| Desktop | `v3.7.0` | — |
-| Shared client (KMP) | `v3.9.5` | cookies+page `LoginRequest` on `feature/signin-window-cookies`. |
-| Transports (standalone) | per carrier | Setup-wizard work on `feature/mtslink-webrtc-vkteams`. |
+| Core / CLI | `v0.15.1` | `node-v1.8.1` runtime. Feature branch `huinya` is ahead: native↔JS unification (`--native-scripts`), a media API for conference carriers, cups JS 1.3.0 — **not merged** (and the cups-1.3.0-ahead copy still owes a reconcile back into the standalone repo, `ADR-002`). |
+| Android | `v3.10.3` | Shipped without the 3.9 sign-in-window/wizard work (that is in open PRs, below). |
+| Desktop | `v3.10.3` | — |
+| Shared client (KMP) | `v3.10.3` | — |
+| Transports (standalone) | per carrier | `OpenFluxTransports` `main` consolidated: kit + 12 carriers. One held-back commit = an untested yandex `saveChanges` rewrite (not merged). |
+
+## Integration in flight (open PRs on OpenFluxTeam — 2026-10-23)
+
+The apps' 3.9-era sign-in/wizard work and the phpbox work are being brought onto `main` as PRs so CI validates them. **Nothing below is merged yet.**
+
+| PR | Branch | State |
+|---|---|---|
+| **core #2** phpbox self-revival + avito `stream` exit | `feature/phpbox-self-revival` | **CLEAN / mergeable, CI green.** Independent of the apps chain. |
+| **core #3** captcha→prompt rename, sign-in host API, setup session, node kit, l3 + SCTP/14h-outage fix | `docs/cookie-sign-in` | **Reconciled onto v0.15.1** (main had advanced 21 commits in parallel; overlap in receive/batch/WebRTC-pacing resolved to main's shipped versions, our features kept). **CLEAN / mergeable, 22/22 CI green.** |
+| **shared #2** sign-in window + cookie/page capture, prompt rename, placements | `feature/signin-window-cookies` | Open. Merges clean against 3.10.3 main, but the feature isn't in main and the KMP library has **no CI here** — build must be validated before merge. |
+| **android #2** VK Teams / MTS Link wizards | `feature/vk-mts-wizards` | Open. Submodule-pin conflicts (points at old core/shared) — realign after core #3 + shared #2 land. |
+| **desktop #2** 3.7.0-era app work | `release/3.7.0` | Open, **stale** (main moved +31 to 3.10.3; "signin" already referenced in its changelog). Likely partly superseded — review whether still wanted. |
+
+**Dependency order:** core #3 → shared #2 → android #2 / desktop #2 (the apps pin core+shared submodule commits). phpbox core #2 is independent.
+
+**Open decision:** whether to forward-port the 3.9 sign-in/wizard work onto 3.10.3 at all, and how to validate the KMP app builds (no KMP build/CI available to the maintainer agent).
+
+## This wiki — LIVE
+
+Published at **https://github.com/OpenFluxTeam/OpenFlux/wiki** (~47 pages). The steering spine, the script-transport cluster, the Concepts cluster, the ADR pages (`ADR-001`..`ADR-009`), the Architecture cluster, and the Build/Reference cluster are up. Still to write: per-carrier `Carrier-<id>` pages, the Using (user) and Running-a-Node (operator) categories, and the rest of Reference. Each repo carries a root `AGENTS.md` pointing editors/LLMs at the wiki (branch `docs/wiki-pointer`, pushed, not merged).
 
 ## Carriers — wizard & readiness
 
@@ -26,25 +46,18 @@
 | vkteams, mtslink-webrtc, oneme-webrtc | ✅ hand-made | Own `setup_html.js`; could be ported to the kit later. |
 | mailru | ⏳ next | Needs a view-only warning (a read-only link drops the socket on first write). |
 | cupsonline | — | May not need one (the exit creates rooms; the client reads them from the link). Canonical JS is **1.3.0 on `huinya`**, not 1.1.0 standalone — see [[Source-of-Truth]] §4. |
-| oneme-iceinject | — | Reuses the oneme-webrtc sign-in (which exists); live test blocked on expired tokens. |
+| oneme-iceinject | — | Reuses the oneme-webrtc sign-in; live test blocked on expired tokens. |
 | yandex, vyandex | ✖ skip | The anonymous editor was removed upstream; would need an account. |
 
-## Recently landed (local, not pushed)
+## Decisions (recently settled — see [[Decisions]])
 
-- **phpbox self-revival** via a screenshot service — `69ebeef` on `feature/striped-transport`. See [[Run-without-a-VPS]].
-- **phpbox avito exit** + plain-carrier unwrap for `--mode=stream` — `9ac9516`, same branch.
-- **Sign-in window cookies+page capture** — shared `8fd5f8d`, Android `d54e994`.
+- **`ADR-002` — canonical home of a script transport: RESOLVED (accepted 2026-10-23).** Standalone `OpenFluxTransports` repo; core carries only pinned signed copies. Consequence still open: reconcile the core-ahead cups 1.3.0 (`huinya`) back into the standalone repo.
+- **`ADR-009` — script is the default; native is legacy: ACCEPTED (2026-10-23).**
 
-## Open decisions (decide before related work — record in [Decisions])
+## Still-open decisions
 
-- **`ADR-002` — canonical home of a script transport** (standalone repo vs core-bundled vs split). Unblocks the transport-canonical rule in [Conventions]. *Open.*
 - **Striping vs plain client for phpbox exits.** The app would stripe and not talk to a plain PHP exit; ship a compatible pair. *Open.*
 - **DoH in the app and desktop.** `stream` mode is TCP-only, so full-tunnel DNS needs a `:443` resolver. *Backlog.*
-
-## In progress
-
-- **This wiki** — the steering layer is being drafted (`Start-Here`, `Source-of-Truth`, `Glossary`, `Conventions`, `Status-and-Roadmap`, `Run-without-a-VPS`); not yet published.
-- **mailru setup wizard** — next carrier.
 
 ## Not being done (on purpose)
 
@@ -56,6 +69,6 @@
 > - **Look here before starting a task.** Most duplicated work was work already done on a branch you hadn't checked.
 > - This page carries an **as-of date**; a line without a recent date is a hint, not a fact — verify against the repos.
 > - When you start or finish a piece of work, **update this page in the same change**, or it stops doing its job.
-> - A version here is "released" only if it is a tag on the team org; branch work says its branch.
+> - A version here is "released" only if it is a tag on the team org; branch/PR work says its branch and PR state.
 
-**See also:** [[Start-Here]] · [[Source-of-Truth]] · [[Carrier-Catalog]] · [Decisions] · [Conventions]
+**See also:** [[Start-Here]] · [[Source-of-Truth]] · [[Carrier-Catalog]] · [[Decisions]] · [[Conventions]]
