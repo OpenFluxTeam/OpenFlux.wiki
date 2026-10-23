@@ -50,7 +50,7 @@ See [[Source-of-Truth]] and the full record in [[ADR-002]].
 
 Pick **native** only when the carrier needs something the script host genuinely can't do yet — today, real-time WebRTC/SFU media. "It's easier in Go" is not a reason; "the host API can't express it" is. If you hit such a gap, note it so the host API can grow instead of spawning another native transport.
 
-See [[Write-a-Script-Transport]] and the [[Wizard-Kit-Reference]] to build a script carrier; [[Native-Scripts]] for native carriers that still drive a scripted helper.
+See [[Write-a-Script-Transport]] and the [[Wizard-Kit-Reference]] to build a script carrier; [[WebRTC-Media-Carriers]] for native (media) carriers that still drive a scripted helper.
 
 > **Invariants — do not break**
 > - **New carriers are script, not native** ([[ADR-009]]). Don't add a new native carrier unless the script host truly can't express it; grow the host API instead.

@@ -13,8 +13,8 @@
 **Concepts**
 - [[How-OpenFlux-Works]] · [[Tunnel-Modes]] · [[Client-and-Exit-Node]] · [[What-is-a-Carrier]] · [[Links-and-QR]] · [[Security-and-Privacy-Model]]
 
-**Using OpenFlux** *(coming)*
-- Install-Android · Install-Desktop · Install-iOS · Connect-with-a-Link · Choosing-a-Connection · Switching-Carriers · Quick-Settings-Tile · App-Auto-Update · DoH-in-the-Apps · Troubleshooting · FAQ
+**Using OpenFlux**
+- [[Install-Android]] · [[Install-Desktop]] · [[Install-iOS]] · [[Connect-with-a-Link]] · [[Choosing-a-Connection]] · [[Switching-Carriers]] · [[Quick-Settings-Tile]] · [[App-Auto-Update]] · [[DoH-in-the-Apps]] · [[Troubleshooting]] · [[FAQ]]
 
 **Running a Node**
 - [[Exit-Node-Basics]] · [[Nodes-and-Channels]] · [[Run-an-Exit]] · [[Run-without-a-VPS]] · [[Node-Provisioning]] · [[Node-Wizard-Protocol]] · [[Node-Install-Script]] · [[Bring-Your-Own-Node]] · [[Per-User-and-Auto-Nodes]] · [[Node-Updates-and-Hot-Swap]] · [[Make-Links-and-QR]] · [[Logging-and-Monitoring]] · [[Keys-and-Secrets]] · [[Server-Recipes]]
