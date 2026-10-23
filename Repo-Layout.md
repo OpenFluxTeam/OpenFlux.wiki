@@ -38,7 +38,7 @@ transport/                   the carriers and the session layer
   cookies*.go                cookie exchange and persistence
   control/ manager/ ipc/     control envelope · per-session state · app↔core IPC
   registry/                  type registry + striping groups (group.go)
-  yandex/ oneme/ cupsonline/ mailru/ avito/   native carriers
+  <carrier>/ ...             one directory per native carrier
   phpbox/                    client side of the no-VPS PHP exit
   script/                    the JS/goja script host — see Script-Host-API
     cmd/scriptsign|scripttest|scriptbundle    dev tools

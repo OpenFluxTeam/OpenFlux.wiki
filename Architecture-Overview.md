@@ -15,7 +15,7 @@
    CLIENT  ── terminates TCP locally (gVisor / utun / NEPacketTunnelProvider),
         │     emits raw IP packets into a transport
         ▼
-  TRANSPORT (carrier) ── direct · yandex · boards · mailru · cupsonline · oneme · telemost · avito · script…
+  TRANSPORT (carrier) ── direct · a carrier (document / whiteboard / call / chat) · script…
         │     end-to-end encrypted before it enters the carrier
         ▼
   EXIT NODE ── --mode l3 (raw SNAT/DNAT) | l4 (gVisor proxy) | stream (PHP)
@@ -44,7 +44,7 @@ Between the raw packets and a carrier sit the codec and framing: `batched.go` (c
 ## Where it lives (code map)
 
 - `main.go`, `conf.go`, `transport_spec.go`, `transport_factory.go` — CLI entry, `.conf` parsing, session bootstrap.
-- `transport/` — the transport interface, `session.go`, `encrypted.go`, `batched.go`, and one directory per native carrier (`yandex/`, `oneme/`, `cupsonline/`, `mailru/`, `avito/`, `phpbox/`) plus `script/` (the JS engine — see [[Script-Host-API]]).
+- `transport/` — the transport interface, `session.go`, `encrypted.go`, `batched.go`, one directory per native carrier, the no-VPS client (`phpbox/`), and `script/` (the JS engine — see [[Script-Host-API]]).
 - `tunnel/` — the client tunnel (`tunnel.go`, gVisor), the iOS packet tunnel, the HTTP proxy, and the exit dispatcher `exit.go` → `proxy_exit.go` (l4) / `l3/` (l3).
 - `netbind/` — keeps the core's own sockets off its own tunnel.
 - `share/` — `openflux://` links and QR ([[Link-Format-Spec]]).

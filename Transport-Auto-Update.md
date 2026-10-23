@@ -12,9 +12,9 @@
 - **`update.json`** is written by `scriptsign index` from the built package, so `id`/`version`/`wire`/`api`/`sha256` can't disagree with what's actually published:
 
 ```json
-{ "format": 1, "id": "vyandex",
+{ "format": 1, "id": "example-carrier",
   "channels": { "stable": { "version": "1.4.0", "wire": 2, "api": 1,
-                            "url": "vyandex-1.4.0.flux", "sha256": "…",
+                            "url": "example-carrier-1.4.0.flux", "sha256": "…",
                             "mirrors": ["https://…"], "notes": "…" } } }
 ```
 

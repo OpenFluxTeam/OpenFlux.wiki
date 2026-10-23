@@ -18,10 +18,10 @@ The simplest carrier is **not** a disguise at all: `direct` is a plain socket st
 
 ## Two kinds, by how they're built
 
-- **Native transport** — built into the core in Go (e.g. `direct`, `avito`, `telemost`). Ships only with a whole core release.
-- **Script transport** — written in JavaScript, run by the core's script host, shipped as a signed `.flux` package (e.g. `pruffme`, `boards`, `mtslink`). Can be shipped, updated, and rolled back on its own.
+- **Native transport** — built into the core in Go. Ships only with a whole core release. (`direct`, the plain socket, is the native non-disguise carrier.)
+- **Script transport** — written in JavaScript, run by the core's script host, shipped as a signed `.flux` package. Can be shipped, updated, and rolled back on its own.
 
-Some carriers exist as **both** (`yandex`, `mailru`, `cupsonline`). New carriers are written as scripts — native is legacy (see [[ADR-009]]). The full comparison is [[Native-vs-Script-Transports]].
+Some carriers exist as **both**. New carriers are written as scripts — native is legacy (see [[ADR-009]]). The full comparison is [[Native-vs-Script-Transports]]; the specific carriers live in the separate transports project ([[ADR-010]]).
 
 ## What every carrier must provide
 

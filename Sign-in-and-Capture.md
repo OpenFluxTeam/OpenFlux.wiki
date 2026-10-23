@@ -2,7 +2,7 @@
 
 **Some carriers need the user signed in to the service before the tunnel can ride it. The built-in browser can open a sign-in window on top of a transport's own page, let the person sign in, and hand the page back exactly the one piece of the session the transport asked for — a storage key, the site's cookies, or just the address the person landed on — and nothing more.** The transport then connects as that signed-in user.
 
-> **Status / Canonical location** — The browser-side API is `window.openfluxLogin(spec)` and the `LoginRequest` model in `OpenFluxClientShared` → `…/model/SetupPages.kt`, rendered by the [[Built-in-Browser]] (`WebStack.kt` on Android). Captured values return to the transport through the generic cookie/data path (`ApplyCookies` → `onEvent("cookiesApplied")`, `transport/script`). **In flight** on the shared `feature/signin-window-cookies` branch; already used by the sign-in wizard transports on OpenFluxTransports `main` (oneme-webrtc, vkteams, mtslink-webrtc).
+> **Status / Canonical location** — The browser-side API is `window.openfluxLogin(spec)` and the `LoginRequest` model in `OpenFluxClientShared` → `…/model/SetupPages.kt`, rendered by the [[Built-in-Browser]] (`WebStack.kt` on Android). Captured values return to the transport through the generic cookie/data path (`ApplyCookies` → `onEvent("cookiesApplied")`, `transport/script`). **In flight** on the shared `feature/signin-window-cookies` branch; already used by the sign-in wizard transports in the separate transports project.
 
 ---
 
@@ -24,7 +24,7 @@ The app opens `url` (an `https` site) **on top of** the wizard page; the page st
 | `{ cookies: true, signedIn: { fetch: "/path" } }` | The window waits until a same-origin `GET /path` (with the window's cookies) answers **200 + JSON** — the site's own "you're signed in" signal — then captures the session. | the Cookie header the origin gets, HttpOnly cookies included |
 | `{ page: { match, hint } }` | Person does something on the site (makes a call, creates a room); the window ends when the **address matches** `match` (`hint` is shown; a "this is the page" button is the manual way out). | the matched address |
 
-- Use **`localStorage`** for a service that keeps its sign-in there (MAX/OneMe does).
+- Use **`localStorage`** for a service that keeps its sign-in there (some do).
 - Use **`cookies`** for a service that signs in with cookies; `signedIn.fetch` is how the window knows the sign-in finished. Because this hands over the whole session (HttpOnly included), ask for it **only for the site the transport actually talks to**.
 - Use **`page`** when there's nothing to capture but *which* resource the person picked — only the address (and the title, while on the opened site) is read, never page content.
 

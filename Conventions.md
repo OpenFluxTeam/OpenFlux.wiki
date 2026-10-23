@@ -14,7 +14,7 @@
 
 ## Versioning & releases
 
-- The core repo ships **three independent version lines**: `vX.Y.Z` (core/CLI), `node-vX.Y.Z` (node runtime), `suite-vX.Y.Z` (the bundled transport suite). Apps tag their own `vX.Y.Z`. Script transports are tagged **per carrier** (`mailru-v1.1.2`). Bump the line you actually changed.
+- The core repo ships **three independent version lines**: `vX.Y.Z` (core/CLI), `node-vX.Y.Z` (node runtime), `suite-vX.Y.Z` (the bundled transport suite). Apps tag their own `vX.Y.Z`. Script transports are tagged **per carrier**. Bump the line you actually changed.
 - **Cut a release branch from the previous release *tag* of that line** — never from `main`, and never from whatever a local worktree happens to be on. Branching off a stale tree silently reverts work that landed after it. This rule has been broken before and cost releases; treat it as load-bearing.
 - A bundled transport's version must only ever go **up** in a shipped build. The installer replaces an installed copy only when the bundled one is newer, so a downgrade makes users keep the old code.
 
@@ -46,11 +46,13 @@
 
 - Every page uses the template in [[Wiki-Style-Guide]]: a plain-language opening line, a **Status / Canonical location** box, the detail, an **Invariants — do not break** box, and **See also** links.
 - **Research, reconnaissance, and reverse-engineering notes stay out of this wiki** (`ADR-008`). The wiki documents how to *use and build* OpenFlux, not how any third-party service was analysed.
+- **No specific carrier/service name appears in the wiki** (`ADR-010`). Use a generic family ("a document carrier", "a conference carrier") or an OpenFlux-internal type (`direct`, `script`, `mixed`). The carrier catalog and per-carrier docs live in the separate open-source transports project.
 
 > **Invariants — do not break**
 > - Release branches are cut from the previous release **tag** of the line; a shipped transport's version only ever rises.
 > - A carrier never sends the project's name or branding to a third-party service.
 > - Secrets (token/key/credential/cookie **values**) never land in source, logs, commits, or the wiki.
+> - No specific carrier/service name appears in the wiki (`ADR-010`); the carrier catalog lives with the transports project.
 > - Nothing pushed/merged/released without the maintainer's okay.
 > - Name by what a thing does, never by what it lacks.
 

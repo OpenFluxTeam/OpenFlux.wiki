@@ -55,11 +55,13 @@ Don't repeat the same altitude on two pages; link instead.
 
 - Describe OpenFlux as the **neutral networking tool it is** — a tunnel that carries traffic over ordinary web services. Don't frame it around any authority, blocking, or circumvention. (This is a hard rule, not a style preference — see [Conventions].)
 - **Research, reconnaissance, and reverse-engineering stay out** (`ADR-008`). Document how to *use and build*, not how a third-party service was analysed.
+- **Never name a specific carrier service** (`ADR-010`). Use a generic family ("a document carrier", "a conference carrier") or an OpenFlux-internal type (`direct`, `script`, `mixed`). The carrier catalog lives in the separate transports project, not here.
 - No secrets in examples, ever — names of keys/cookies are fine, values are not.
 
 > **Invariants — do not break**
 > - Every page carries the opening line, the Status box, and the Invariants box.
 > - Neutral framing and "no research in the wiki" are non-negotiable (see [Conventions]).
+> - No specific carrier/service name in the wiki (`ADR-010`); the catalog lives with the transports project.
 > - Name by what a thing does; never `without`/`no`/`non-` in a title.
 
 **See also:** [[Start-Here]] · [Conventions] · [Glossary] · [[Contributing-and-AI-Assistants]]

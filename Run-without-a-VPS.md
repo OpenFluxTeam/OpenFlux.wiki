@@ -2,7 +2,7 @@
 
 **Run an exit node as a small PHP program on ordinary shared web hosting — no server to rent, no root, no long-running process.** This is OpenFlux's `stream` mode (historically "phpbox", now *OpenFlux-over-PHP*).
 
-> **Status / Canonical location** — Core, `--mode=stream`. Exit code: `deploy/phpbox/` (the bundle, `lib/`, and one `…exit.php` per carrier). Client side: `transport/phpbox`. Provisioned from the app's node wizard or by uploading the bundle over FTP. Branch note: the live-tested path is plain (un-striped) cups/avito carriers — see *Invariants*.
+> **Status / Canonical location** — Core, `--mode=stream`. Exit code: `deploy/phpbox/` (the bundle, `lib/`, and one `…exit.php` per carrier). Client side: `transport/phpbox`. Provisioned from the app's node wizard or by uploading the bundle over FTP. Branch note: the live-tested path is plain (un-striped) carriers — see *Invariants*.
 
 ---
 
@@ -16,7 +16,7 @@ PHP can't be a packet stack, so `stream` mode is a **circuit-level TCP mux**, no
 
 - The client speaks a small framed protocol — `OPEN host:port` / `DATA` / `CLOSE` / `OPEN_OK` / `OPEN_ERR` — over two half-duplex HTTP channels (a long-poll GET that streams replies down, short POSTs that push data up), because PHP buffers the request body but streams the response.
 - The exit script dials each destination with `fsockopen`, pumps bytes between it and the carrier, and never holds a socket across generations.
-- It rides a **carrier** (not direct HTTP) so it works from a restricted client: the chain is `client → carrier room (cups.online / Mail.ru / avito / …) → PHP exit → internet`. The client and exit rendezvous inside the carrier; the client never contacts the host directly.
+- It rides a **carrier** (not direct HTTP) so it works from a restricted client: the chain is `client → carrier room → PHP exit → internet`. The client and exit rendezvous inside the carrier; the client never contacts the host directly.
 
 Because it is a TCP circuit mux, `stream` mode carries TCP only (mostly `:443`). In full-tunnel mode the client resolves names over TCP (DoH); SOCKS with `socks5h` lets the exit resolve.
 
@@ -38,7 +38,7 @@ So the exit keeps itself alive across generations **with no reachable client** �
 
 - **Code:** `deploy/phpbox/lib/reviver.php` (`PhpboxReviver`, ported from the `enterno_shot.py` automator) + the `a=kick` / `a=revive` / `fireRevive()` wiring in `deploy/phpbox/lib/node.php`. Committed on `feature/striped-transport` (`69ebeef`).
 - **Services:** pluggable list (`PhpboxReviver::SERVICES`); the first port is enterno.io, which self-bootstraps its CSRF token and consent, so nothing is hard-coded.
-- **Proven:** phone (mobile data, over ADB) → cups.online → PHP exit on InfinityFree → open internet, the node self-reviving across generations unattended.
+- **Proven:** phone (mobile data, over ADB) → a document carrier → PHP exit on free shared hosting → open internet, the node self-reviving across generations unattended.
 
 > **Invariants — do not break**
 > - On a healthy host, `fsockopen` self-spawn alone sustains the node; the screenshot reviver is the **recovery path**, not the primary one. Keep call volume to a third-party service **reasonable** — it fires only after repeated self-spawn failure, rate-limited.
@@ -47,4 +47,4 @@ So the exit keeps itself alive across generations **with no reachable client** �
 > - `stream` mode is **TCP-only**. Don't assume UDP/QUIC works through it; full-tunnel needs DoH.
 > - Ship the compatible pair: the deployed PHP exit and the shipped client must agree on striping. Today both are **plain** (un-striped) — see [[Source-of-Truth]] §4 before changing either.
 
-**See also:** [[Exit-Node-Basics]] · [[Nodes-and-Channels]] · [[Carrier-cupsonline]] · [[Carrier-avito]] · [[Tunnel-Modes]] · [[Keys-and-Secrets]]
+**See also:** [[Exit-Node-Basics]] · [[Nodes-and-Channels]] · [[Tunnel-Modes]] · [[Keys-and-Secrets]]

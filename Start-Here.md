@@ -26,7 +26,7 @@
 This project has lost time to the same work being done twice and to good changes landing on a copy that nobody ships. Four rules keep that from happening:
 
 - **One source, one home.** Every component has exactly one canonical location (see [[Source-of-Truth]]). You edit that one. You do not start a parallel copy because it's closer to hand.
-- **Look before you build.** Search [[Status-and-Roadmap]] and the carrier catalog first. If it exists, extend it; don't re-derive it.
+- **Look before you build.** Search [[Status-and-Roadmap]] first, and the carrier catalog in the transports project (carriers aren't documented in this wiki — [[Decisions|ADR-010]]; the model is core + wiki in git, transports as a separate open-source project). If it exists, extend it; don't re-derive it.
 - **Never rebuild a shipped transport from an older tree.** The bundled, signed transports are usually ahead of any loose copy. Rebuilding from the loose copy is a **downgrade** — see [[Source-of-Truth]] and [[Native-vs-Script-Transports]].
 - **Write the decision down.** A non-obvious choice goes in [Decisions] with its reason, so the next person (or model) extends it instead of undoing it.
 

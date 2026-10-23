@@ -29,9 +29,9 @@ In short: **client ↔ exit node** is the path; a **node (= channel)** is one de
 ## Carrying the traffic
 
 - **carrier** (also **transport**) — the ordinary web service a tunnel rides inside (a shared board, a document's co-editing stream, a conference's media, a chat). "Carrier" is the plain-language word; "transport" is the code word for the same thing. Two kinds:
-  - **native transport** — built into the core (Go), e.g. `direct`, `avito`, `telemost`.
-  - **script transport** — written in JavaScript, run by the core's script host, shipped as a signed `.flux` (see below), e.g. `pruffme`, `boards`, `mtslink`.
-  - Some carriers exist as **both** a native and a script transport (`cupsonline`, `mailru`, `yandex`); which copy is canonical is set by `ADR-002` — the standalone `OpenFluxTransports` repo. See [[Native-vs-Script-Transports]].
+  - **native transport** — built into the core (Go). `direct` is the native non-disguise carrier.
+  - **script transport** — written in JavaScript, run by the core's script host, shipped as a signed `.flux` (see below).
+  - Some carriers exist as **both** a native and a script transport; which copy is canonical is set by `ADR-002` — the standalone transports project. The wiki doesn't name specific carriers (`ADR-010`). See [[Native-vs-Script-Transports]].
 - **direct** — the carrier that is *not* a disguise: a plain socket from client to exit node. Fastest; used when a direct connection is available.
 - **`.flux`** — a signed package holding a script transport (`<id>.js` + its signature + manifest). The apps and the node installer load transports only as `.flux`. Rebuilding a shipped `.flux` from an older loose copy **downgrades** it — see [[Source-of-Truth]].
 - **setup wizard** — the small guided page a transport shows the first time, to turn one link (a board/document/room) into a working profile. Most run on the shared **wizard kit**; a few are hand-written. See [[Setup-Wizards]].

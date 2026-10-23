@@ -2,7 +2,7 @@
 
 **The shared library a script transport uses to show a setup wizard, so every carrier's "paste a link → check it → connect" flow looks and behaves the same and the author writes only the part that is specific to their service.** A transport hands the kit its words and one function that walks the link; the kit does the page, the steps, the error wording, and the submit.
 
-> **Status / Canonical location** — `lib/wizard.js` (+ `wizard.html`, carried as `wizard_html.js`) in the standalone `p1neappleXpress/OpenFluxTransports` repo, on `main`. Pulled into a transport at author time with `require("./wizard.js")` and inlined by [[Signing-and-Packaging-flux|scriptbundle]] before signing. It builds on the engine's run-time setup page (`raise("needsSetup", …)`, see [[Setup-Wizards]]) and realises `ADR-007` (one kit, not hand-made pages). Already used by pruffme, boards, bitrix, mtslink (and the wizard transports mtslink-webrtc, vkteams).
+> **Status / Canonical location** — `lib/wizard.js` (+ `wizard.html`, carried as `wizard_html.js`) in the standalone `p1neappleXpress/OpenFluxTransports` repo, on `main`. Pulled into a transport at author time with `require("./wizard.js")` and inlined by [[Signing-and-Packaging-flux|scriptbundle]] before signing. It builds on the engine's run-time setup page (`raise("needsSetup", …)`, see [[Setup-Wizards]]) and realises `ADR-007` (one kit, not hand-made pages). Already used by several of the shipped setup/sign-in wizard transports (in the separate transports project).
 
 ---
 

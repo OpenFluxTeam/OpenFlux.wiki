@@ -16,7 +16,7 @@ A profile can run **several transports at once** — for example a `direct` TCP 
 
 ```bash
 # priorities: direct (100) preferred, a document (50) as fallback
---transports=direct:100,yandex:50
+--transports=direct:100,<carrier>:50
 ```
 
 ## Finding each other (subscription)

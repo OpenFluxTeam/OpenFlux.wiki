@@ -26,6 +26,6 @@ A **client** (your device) sends its traffic, wrapped, through a **carrier** (an
 
 **Как это работает:** **клиент** (твоё устройство) шлёт трафик, завёрнутым, через **несущую** (обычный веб-сервис) на **exit node**, а тот отдаёт его в открытый интернет. Термины — в [Glossary].
 
-> **Status** — the wiki is new; the steering pages (Start-Here, Source-of-Truth, Conventions, Glossary, Status-and-Roadmap, Decisions) are in place, and the rest fills in. Current project status: [[Status-and-Roadmap]].
+> **Status** — the steering, concept, architecture, and build/reference pages are in place; the rest fills in. **OpenFlux's model: the core and this wiki live in git; carriers (transports) are a separate open-source project.** Current project status: [[Status-and-Roadmap]].
 
 **See also:** [[Start-Here]] · [Glossary] · [[Status-and-Roadmap]]

@@ -12,7 +12,7 @@ A single room or document moves only so much, and a service may throttle **per d
 
 ## How a group works
 
-- A **group** is several carriers of **one type** (all boards, all documents, all rooms) driven as lanes of a single `StripedTransport`.
+- A **group** is several carriers of **one type** (several documents, several rooms — all of one carrier) driven as lanes of a single `StripedTransport`.
 - The stripe cuts the traffic into numbered **pieces**, sends them across the lanes, **orders** them again on the far side, and **resends** pieces a dead lane lost. Lanes need no pairing beyond **naming the same links on both ends** (any order).
 - Both ends must group. A client with a group and an exit without one (or vice versa) do **not** understand each other.
 

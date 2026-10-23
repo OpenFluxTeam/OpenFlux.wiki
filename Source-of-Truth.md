@@ -28,7 +28,7 @@ The core repo ships **three independent version lines**, tagged separately:
 - **`node-vX.Y.Z`** — the node installer/runtime (latest: **node-v1.8.1**).
 - **`suite-vX.Y.Z`** — the bundled transport suite the apps carry (versioned on the transports repo; the apps at 3.10.x carry the current one).
 
-The apps tag their own `vX.Y.Z` (**Android v3.10.3**, **Desktop v3.10.3**, **ClientShared v3.10.3**). Standalone transports are tagged **per carrier**: `mailru-v1.1.2`, `pruffme-v1.x`, etc. *(Versions as of 2026-10-23.)*
+The apps tag their own `vX.Y.Z` (**Android v3.10.3**, **Desktop v3.10.3**, **ClientShared v3.10.3**). Standalone transports are tagged **per carrier** (e.g. `<carrier>-v1.2.3`). *(Versions as of 2026-10-23.)*
 
 > A release branch is always cut from the **previous release tag of that line**, never from `main` or a stale worktree. This is the single most-broken rule in the project's history — see [Conventions] and the release-base decision in [Decisions].
 
@@ -45,11 +45,11 @@ The apps tag their own `vX.Y.Z` (**Android v3.10.3**, **Desktop v3.10.3**, **Cli
 
 **Script (JS) transports live in the standalone `p1neappleXpress/OpenFluxTransports` repo. That is their one canonical home; the core does not own their source.** The direction is to keep JS transports *out* of the core — the core carries only vendored, pinned, signed copies that a sync step pulls from the standalone repo, never a second place to edit them.
 
-Why: the two-home setup had already drifted — **`cupsonline.js` reached 1.3.0 bundled in core (branch `huinya`) while the standalone repo was still 1.1.0.** One home ends the drift.
+Why: the two-home setup had already drifted — **a carrier's bundled-in-core copy reached a newer version than its standalone copy.** One home ends the drift.
 
 Consequences:
 - **Edit a carrier only in the standalone repo.** A change made directly in `core/transport/script/js/<id>` is off-canon.
-- **Reconcile the core-ahead copies back.** Where core got ahead (cups 1.3.0 on `huinya`), that work must be brought INTO the standalone repo so the canonical home is actually the newest — until then the standalone copy is behind and must be caught up before it is canonical for that carrier.
+- **Reconcile the core-ahead copies back.** Where core got ahead of the standalone copy, that work must be brought INTO the standalone repo so the canonical home is actually the newest — until then the standalone copy is behind and must be caught up before it is canonical for that carrier.
 - **Releases take the standalone copy** (pinned + signed) via the sync/promotion step; apps update on sync.
 
 See [[ADR-002]] for the full record.
