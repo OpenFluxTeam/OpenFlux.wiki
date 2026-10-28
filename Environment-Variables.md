@@ -2,7 +2,7 @@
 
 **Flags are the supported surface ([[CLI-Flags]]); environment variables are mostly tuning and diagnostic knobs on top of them. Treat the list below as *current*, not as a stable API — a knob can change or vanish between releases.**
 
-> **Status / Canonical location** — Core **v0.15.1**, read via `os.Getenv` across the core; the app id is read by the apps (`shared`/`android`/`desktop`). This page lists the **generic** (non-carrier) variables; a carrier's own `OPENFLUX_<ID>_*` / `<ID>_*` knobs are documented with that carrier in the transports project ([[ADR-010]]).
+> **Status / Canonical location** — Core **v0.17.0** (nightly), read via `os.Getenv` across the core; the app id is read by the apps (`shared`/`android`/`desktop`). This page lists the **generic** (non-carrier) variables; a carrier's own `OPENFLUX_<ID>_*` / `<ID>_*` knobs are documented with that carrier in the transports project ([[ADR-010]]).
 
 ---
 
@@ -13,6 +13,8 @@
 | `OPENFLUX_BATCH_BYTES` | target bytes per batched frame |
 | `OPENFLUX_BATCH_COUNT` | max packets per batched frame |
 | `OPENFLUX_BATCH_LINGER_MS` | how long a batch waits to fill before it's flushed |
+| `OPENFLUX_TUNNEL_MTU` | force the inner tunnel's TUN endpoint MTU (`[576, 65000]`). Carriers declare a packet size via `CarrierMTUer` — the tunnel sizes to the smallest active one; this env overrides. Larger MTU = fewer packets per byte through the gVisor netstack, which measurably cheapens the per-byte path on long-lived carriers. Peer advertises its own MSS, so a 1500-only peer still gets 1460-byte segments. |
+| `OPENFLUX_SCTP_MTU` | force the outbound SCTP MTU for script-host WebRTC data channels (vendored pion/sctp fork). Only affects transports that ride a DC — real-time media carriers that use RTP tracks ignore it. |
 | `OPENFLUX_EXPERIMENTAL_WIRE_V3` | opt-in to the experimental packet wire (both ends; off by default) — see [[Wire-and-API-Versions]] |
 
 ## Striping (groups of lanes)
